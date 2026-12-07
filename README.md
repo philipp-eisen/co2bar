@@ -50,9 +50,9 @@ To use a different board, click **Change Board…** in the menu, or run `~/co2ba
 
 CO2 Bar can update your Slack status with the live reading across the three tiers:
 
-- **Below 750 ppm:** 🌿 `<ppm> ppm · Fresh air`
-- **750 to 1000 ppm:** 🫠 `<ppm> ppm · Getting stuffy`
-- **Above 1000 ppm:** 💀 `<ppm> ppm · Dying from CO₂`
+- **Below 750 ppm:** 🌿 `CO₂ <ppm> ppm`
+- **750 to 1000 ppm:** 🫠 `CO₂ <ppm> ppm`
+- **Above 1000 ppm:** 💀 `CO₂ <ppm> ppm`
 
 Statuses expire automatically after 15 minutes (refreshed while readings are fresh), and any custom or calendar status you already have set is left untouched.
 

@@ -15,20 +15,12 @@ extension AirQuality {
         }
     }
 
-    var slackPhrase: String {
-        switch self {
-        case .good: return "Fresh air"
-        case .fair: return "Getting stuffy"
-        case .poor: return "Dying from CO₂"
-        }
-    }
-
     func slackStatus(ppm: Int) -> SlackStatus {
         let emoji = slackEmoji
         return SlackStatus(
             emoji: emoji.shortcode,
             displayEmoji: emoji.display,
-            text: "\(ppm) ppm · \(slackPhrase)"
+            text: "CO₂ \(ppm) ppm"
         )
     }
 }
@@ -89,12 +81,13 @@ struct SlackProfileStatus: Equatable {
 
     func isManagedByCO2Bar(at now: Date = Date()) -> Bool {
         if isEmpty(at: now) { return true }
-        guard let matchingQuality = AirQuality.allCases.first(where: { $0.slackEmoji.shortcode == emoji }) else {
+        guard AirQuality.allCases.contains(where: { $0.slackEmoji.shortcode == emoji }) else {
             return false
         }
-        let suffix = " ppm · \(matchingQuality.slackPhrase)"
-        guard text.hasSuffix(suffix) else { return false }
-        let ppmPart = text.dropLast(suffix.count)
+        let prefix = "CO₂ "
+        let suffix = " ppm"
+        guard text.hasPrefix(prefix), text.hasSuffix(suffix) else { return false }
+        let ppmPart = text.dropFirst(prefix.count).dropLast(suffix.count)
         return !ppmPart.isEmpty && ppmPart.allSatisfy(\.isASCII) && ppmPart.allSatisfy(\.isNumber)
     }
 
